@@ -154,10 +154,8 @@ router.post("/sos", async (req, res) => {
 
     const updatedUser = rows[0];
     
-    // CRITICAL FIX: Broadcast the full user object update
     broadcastUpdate(updatedUser);
 
-    // Respond with minimal info (or the full user object)
     res.json({
         tourist_id: updatedUser.tourist_id, 
         sos_signal: updatedUser.sos_signal, 
